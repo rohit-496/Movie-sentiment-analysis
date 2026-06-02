@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentix - Sentiment Analysis Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-glows">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+    
+    <div class="container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Sentix</h1>
+            </div>
+            <p class="subtitle">State-of-the-art Natural Language Sentiment Analysis</p>
+        </header>
+
+        <main class="app-content">
+            <!-- Input Section -->
+            <section class="card input-card">
+                <div class="card-header">
+                    <h2>Analyze Sentiment</h2>
+                    <span class="badge">Naive Bayes Model</span>
+                </div>
+                <div class="input-group">
+                    <label for="review-text">Enter text to analyze:</label>
+                    <textarea id="review-text" placeholder="Type or paste a movie review or some text here..." maxlength="5000"></textarea>
+                    <div class="textarea-footer">
+                        <span id="char-count">0 / 5000 characters</span>
+                        <button id="clear-btn" class="text-btn">Clear</button>
+                    </div>
+                </div>
+
+                <div class="presets-section">
+                    <span class="section-label">Quick Templates:</span>
+                    <div class="preset-tags">
+                        <button class="preset-tag pos" data-text="Absolutely brilliant! The acting was top-notch, the cinematography was gorgeous, and the storyline kept me hooked until the very end. Highly recommended!">
+                            Positive Review
+                        </button>
+                        <button class="preset-tag neg" data-text="Honestly, a complete waste of time. The plot was full of holes, the characters were extremely dull, and the ending made absolutely no sense. Do not watch.">
+                            Negative Review
+                        </button>
+                        <button class="preset-tag mix" data-text="The visual effects were stunning and the music was good, but the story was weak and the pacing felt too slow. It was average at best.">
+                            Mixed / Neutral Review
+                        </button>
+                    </div>
+                </div>
+
+                <button id="predict-btn" class="primary-btn">
+                    <span class="btn-text">Predict Sentiment</span>
+                    <span class="spinner hidden"></span>
+                </button>
+            </section>
+
+            <!-- Results Section (hidden by default) -->
+            <section id="results-card" class="card results-card hidden">
+                <div class="card-header">
+                    <h2>Analysis Results</h2>
+                </div>
+                
+                <div class="results-content">
+                    <div class="sentiment-indicator" id="sentiment-badge">
+                        <span class="sentiment-emoji" id="result-emoji">😐</span>
+                        <h3 id="result-sentiment">Neutral</h3>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Confidence Score</span>
+                            <div class="confidence-circle-container">
+                                <svg class="confidence-ring" width="120" height="120">
+                                    <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="ring-bar" id="confidence-bar" cx="60" cy="60" r="50"></circle>
+                                </svg>
+                                <div class="confidence-value" id="confidence-percentage">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card distribution-card">
+                            <span class="metric-label">Probability Distribution</span>
+                            <div class="bar-chart">
+                                <div class="bar-row">
+                                    <span class="bar-label">Positive</span>
+                                    <div class="bar-wrapper">
+                                        <div class="bar-fill pos-fill" id="pos-bar" style="width: 0%"></div>
+                                    </div>
+                                    <span class="bar-val" id="pos-val">0%</span>
+                                </div>
+                                <div class="bar-row">
+                                    <span class="bar-label">Negative</span>
+                                    <div class="bar-wrapper">
+                                        <div class="bar-fill neg-fill" id="neg-bar" style="width: 0%"></div>
+                                    </div>
+                                    <span class="bar-val" id="neg-val">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>Sentix Sentiment Analyzer &copy; 2026. Built with Python, Flask, and Scikit-Learn.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
